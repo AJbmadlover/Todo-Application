@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title><%= title || 'Todo App' %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main>
+      <%- body || '' %>
+    </main>
+    <%- include('partials/footer') %>
+  </body>
+</html>
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || "Todo App" %></title>
+  <link rel="stylesheet" href="../public/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Todo App</h1>
+  </header>
+
+  <main>
+    <%- body %>    page content gets injected here -->
+  <!-- </main>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %></p>
+  </footer>
+</body>
+</html> --> 

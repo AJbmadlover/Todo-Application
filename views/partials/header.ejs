@@ -1,0 +1,10 @@
+<header>
+  <h1>Simple Todo</h1>
+  <% if (typeof session !== 'undefined' && session.userId) { %>
+    <nav>
+      <a href="/dashboard">Dashboard</a> |
+      <a href="/logout">Logout</a>
+    </nav>
+  <% } %>
+  <hr/>
+</header>

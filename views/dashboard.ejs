@@ -1,0 +1,43 @@
+
+<% title = 'Your Dashboard' %>
+
+<div class="dashboard">
+  <h2>Your tasks</h2>
+  <div class="filters">
+    <a href="/dashboard?status=pending" class="<%= activeStatus==='pending' ? 'active' : '' %>">Pending (<%= counts.pending %>)</a>
+    <a href="/dashboard?status=completed" class="<%= activeStatus==='completed' ? 'active' : '' %>">Completed (<%= counts.completed %>)</a>
+    <a href="/dashboard?status=deleted" class="<%= activeStatus==='deleted' ? 'active' : '' %>">Deleted (<%= counts.deleted %>)</a>
+    <a href="/dashboard?status=all" class="<%= activeStatus==='all' ? 'active' : '' %>">All</a>
+  </div>
+
+  <form method="post" action="/dashboard" class="new-task">
+    <input name="title" placeholder="New task title" required />
+    <input name="description" placeholder="description (optional)" />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul class="task-list">
+    <% if (tasks.length === 0) { %>
+      <li>No tasks yet.</li>
+    <% } %>
+    <% tasks.forEach(task => { %>
+      <li class="task <%= task.status %>">
+        <strong><%= task.title %></strong>
+        <p><%= task.description %></p>
+        <small><%= new Date(task.createdAt).toLocaleString() %></small>
+        <div class="actions">
+          <% if (task.status !== 'completed') { %>
+            <form method="post" action="/dashboard/<%= task._id %>/complete" style="display:inline">
+              <button type="submit">Mark completed</button>
+            </form>
+          <% } %>
+          <% if (task.status !== 'deleted') { %>
+            <form method="post" action="/dashboard/<%= task._id %>/delete" style="display:inline">
+              <button type="submit">Delete</button>
+            </form>
+          <% } %>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</div>
